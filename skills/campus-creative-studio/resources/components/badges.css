@@ -1,0 +1,83 @@
+/* === BADGE & EMBLEM COMPONENTS === */
+
+/* --- Circular emblem (triple ring) --- */
+.emblem-circle {
+  position: relative; display: flex;
+  justify-content: center; align-items: center;
+}
+.emblem-ring-outer {
+  border-radius: 50%; border: 2px solid currentColor;
+  display: flex; justify-content: center; align-items: center;
+  box-shadow: 0 0 20px rgba(255,255,255,0.05);
+}
+.emblem-ring-mid {
+  border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);
+  display: flex; justify-content: center; align-items: center;
+}
+.emblem-ring-inner {
+  border-radius: 50%; border: 1px solid rgba(255,255,255,0.08);
+  display: flex; justify-content: center; align-items: center;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+}
+
+/* --- Hexagonal emblem (cyber) --- */
+.emblem-hex {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex; justify-content: center; align-items: center;
+}
+.emblem-hex-inner {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex; justify-content: center; align-items: center;
+}
+
+/* --- Shield emblem (via clip-path) --- */
+.emblem-shield {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 50% 100%, 0% 70%);
+  display: flex; justify-content: center; align-items: center;
+  padding-top: 10%;
+}
+
+/* --- Info card --- */
+.info-card {
+  padding: 14px 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.02);
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255,255,255,0.02), inset 0 0 20px rgba(255,255,255,0.01);
+}
+.ic-label {
+  font-size: 9px; color: rgba(255,255,255,0.35);
+  letter-spacing: 3px; margin-bottom: 6px;
+}
+.ic-value {
+  font-size: 14px; color: rgba(255,255,255,0.75);
+  letter-spacing: 2px; font-weight: 600;
+}
+
+/* --- Tag/label --- */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  font-size: 9px; letter-spacing: 2px;
+  background: rgba(255,255,255,0.02);
+}
+
+/* --- Event label (with dot) --- */
+.event-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  background: rgba(255,255,255,0.02);
+}
+.el-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; opacity: 0.5;
+  box-shadow: 0 0 8px currentColor;
+}
+.el-text {
+  font-size: 11px; letter-spacing: 5px;
+}

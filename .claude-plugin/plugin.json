@@ -1,0 +1,11 @@
+{
+  "name": "campus-creative-studio",
+  "description": "Generate campus cultural creative images as standalone HTML/CSS art files. Supports four styles: 简约现代, 国潮中国风, 插画手绘, 科技赛博.",
+  "version": "1.0.0",
+  "author": {
+    "name": "hik"
+  },
+  "license": "MIT",
+  "keywords": ["campus", "creative", "css-art", "poster", "badge", "wallpaper", "校园文创", "海报", "校徽"],
+  "skills": ["./skills/campus-creative-studio"]
+}

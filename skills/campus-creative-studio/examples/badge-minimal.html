@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>北京大学校徽 - 简约现代风格</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f0f0f0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+    .canvas {
+      width: 400px;
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    /* Outer ring */
+    .ring-outer {
+      position: absolute;
+      top: 10px; left: 10px;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      border: 3px solid #8b0000;
+    }
+    /* Inner ring */
+    .ring-inner {
+      position: absolute;
+      top: 25px; left: 25px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      border: 1px solid #8b0000;
+      opacity: 0.5;
+    }
+    /* Center school name */
+    .school-name {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .school-name .cn {
+      font-size: 42px;
+      font-weight: 700;
+      color: #8b0000;
+      letter-spacing: 8px;
+      text-shadow: 1px 1px 2px rgba(139,0,0,0.15);
+    }
+    /* Decorative lines */
+    .line-top, .line-bottom {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #8b0000, transparent);
+    }
+    .line-top { top: 120px; }
+    .line-bottom { bottom: 120px; }
+    /* Year text */
+    .year {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      color: #8b0000;
+      letter-spacing: 6px;
+      opacity: 0.7;
+    }
+    /* Motto */
+    .motto {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin-top: 55px;
+      font-size: 13px;
+      color: #555;
+      letter-spacing: 4px;
+    }
+    /* Small decorative dots */
+    .dot {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: #8b0000;
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+    .dot-tl { top: 80px; left: 80px; }
+    .dot-tr { top: 80px; right: 80px; }
+    .dot-bl { bottom: 80px; left: 80px; }
+    .dot-br { bottom: 80px; right: 80px; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="ring-outer"></div>
+    <div class="ring-inner"></div>
+    <div class="line-top"></div>
+    <div class="line-bottom"></div>
+    <div class="dot dot-tl"></div>
+    <div class="dot dot-tr"></div>
+    <div class="dot dot-bl"></div>
+    <div class="dot dot-br"></div>
+    <div class="school-name">
+      <div class="cn">北京大学</div>
+    </div>
+    <div class="motto">思想自由 兼容并包</div>
+    <div class="year">— 1898 —</div>
+  </div>
+</body>
+</html>

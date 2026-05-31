@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>插画手绘模板</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; background: #f0e6d8;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+    .canvas {
+      width: 540px; height: 960px;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #fff8f0 0%, #fff5e6 50%, #fff0e0 100%);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+
+    /* === PALETTE ===
+      暖白 #fff8f0    珊瑚 #ff6b6b    蜜黄 #ffd93d
+      薄荷 #6bcb77    天蓝 #4d96ff    紫薯 #9b59b6
+    === END PALETTE === */
+
+    /* --- BG: Watercolor blobs --- */
+    .bg-wash {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse at 15% 25%, rgba(255,107,107,0.06) 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 15%, rgba(255,217,61,0.05) 0%, transparent 35%),
+        radial-gradient(ellipse at 70% 75%, rgba(107,203,119,0.05) 0%, transparent 40%),
+        radial-gradient(ellipse at 25% 80%, rgba(77,150,255,0.04) 0%, transparent 35%);
+      z-index: 1;
+    }
+    .bg-dots {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle, rgba(0,0,0,0.015) 1px, transparent 1px);
+      background-size: 20px 20px; z-index: 2;
+    }
+    .bg-lines {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 28px,
+        rgba(0,0,0,0.015) 28px, rgba(0,0,0,0.015) 29px
+      );
+      z-index: 2;
+    }
+    .bg-noise {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 3; pointer-events: none;
+    }
+
+    /* --- FRAMES: Dashed, casual --- */
+    .frame-dashed {
+      position: absolute; top: 25px; left: 25px;
+      width: calc(100% - 50px); height: calc(100% - 50px);
+      border: 2px dashed rgba(0,0,0,0.06);
+      border-radius: 12px; z-index: 10;
+    }
+    .frame-dotted {
+      position: absolute; top: 35px; left: 35px;
+      width: calc(100% - 70px); height: calc(100% - 70px);
+      border: 1px dotted rgba(0,0,0,0.04);
+      border-radius: 8px; z-index: 10;
+    }
+
+    /* --- DECORATIONS: Organic shapes --- */
+    .blob { position: absolute; z-index: 6; }
+    .blob-1 {
+      width: 80px; height: 60px;
+      background: rgba(255,107,107,0.05);
+      border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%;
+    }
+    .blob-2 {
+      width: 60px; height: 50px;
+      background: rgba(107,203,119,0.05);
+      border-radius: 40% 60% 50% 50% / 60% 40% 50% 50%;
+    }
+    .sticker {
+      position: absolute; z-index: 7;
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transform: rotate(-3deg);
+      font-size: 11px; color: rgba(0,0,0,0.5);
+      letter-spacing: 1px;
+    }
+    .emoji-deco {
+      position: absolute; z-index: 7; font-size: 24px; opacity: 0.6;
+    }
+    .geo { position: absolute; z-index: 6; }
+    .geo-star {
+      font-size: 14px; color: rgba(255,217,61,0.3);
+    }
+    .geo-heart {
+      font-size: 12px; color: rgba(255,107,107,0.2);
+    }
+    .squiggle {
+      position: absolute; z-index: 6;
+      width: 60px; height: 20px;
+      border-bottom: 2px wavy rgba(0,0,0,0.06);
+    }
+
+    /* --- TAG: Rounded, playful --- */
+    .tag {
+      display: inline-block; padding: 5px 16px;
+      background: rgba(255,255,255,0.6);
+      border: 1.5px dashed rgba(0,0,0,0.08);
+      border-radius: 20px;
+      font-size: 10px; color: rgba(0,0,0,0.45); letter-spacing: 2px;
+      transform: rotate(-1deg);
+    }
+
+    /* --- DIVIDER: Wavy --- */
+    .divider {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .div-wavy {
+      width: 50px; height: 12px;
+      border-bottom: 2px wavy rgba(0,0,0,0.06);
+    }
+    .div-emoji {
+      font-size: 14px; opacity: 0.4;
+    }
+
+    /* === CONTENT (FLEX) === */
+    .content {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center;
+      z-index: 15; padding: 60px 50px;
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes petal-fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      25% { transform: translateY(40px) rotate(15deg); }
+      50% { transform: translateY(100px) rotate(-10deg); }
+      75% { transform: translateY(170px) rotate(12deg); }
+      90% { opacity: 1; }
+      100% { transform: translateY(240px) rotate(-5deg); opacity: 0; }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes pop-in {
+      0% { transform: scale(0); opacity: 0; }
+      60% { transform: scale(1.15); opacity: 1; }
+      80% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes butterfly {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(20px, -15px) rotate(5deg); }
+      50% { transform: translate(-10px, -30px) rotate(-3deg); }
+      75% { transform: translate(15px, -10px) rotate(4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      75% { transform: rotate(-3deg); }
+    }
+    .anim-float { animation: float 4s ease-in-out infinite; animation-delay: var(--del, 0s); }
+    .anim-petal-fall { animation: petal-fall 8s ease-in-out infinite; animation-delay: var(--del, 0s); }
+    .anim-sway { transform-origin: bottom center; animation: sway 2.5s ease-in-out infinite; animation-delay: var(--del, 0s); }
+    .anim-pop-in { animation: pop-in 0.6s ease-out forwards; animation-delay: var(--del, 0s); opacity: 0; }
+    .anim-butterfly { animation: butterfly 10s ease-in-out infinite; animation-delay: var(--del, 0s); }
+    .anim-wiggle { animation: wiggle 2s ease-in-out infinite; animation-delay: var(--del, 0s); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+    /* Customize below for your content */
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="bg-wash"></div>
+    <div class="bg-dots"></div>
+    <div class="bg-lines"></div>
+    <div class="bg-noise"></div>
+    <div class="frame-dashed"></div>
+    <div class="frame-dotted"></div>
+    <div class="content">
+      <!-- TODO: Add your content here -->
+    </div>
+  </div>
+</body>
+</html>

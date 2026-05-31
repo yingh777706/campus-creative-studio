@@ -1,0 +1,137 @@
+{
+  "杭州电子科技大学": {
+    "short": "杭电",
+    "en": "Hangzhou Dianzi University",
+    "motto": "笃学力行 守正求新",
+    "founded": 1956,
+    "colors": { "primary": "#003087", "accent": "#dca03c", "dark": "#0a1a3a" },
+    "tags": ["电子信息", "浙江省重点", "科技创新"],
+    "dept": "学生就业指导中心"
+  },
+  "浙江大学": {
+    "short": "浙大",
+    "en": "Zhejiang University",
+    "motto": "求是创新",
+    "founded": 1897,
+    "colors": { "primary": "#003f88", "accent": "#d4232e", "dark": "#1a1a2e" },
+    "tags": ["985", "双一流", "综合研究型"],
+    "dept": "就业指导与服务中心"
+  },
+  "清华大学": {
+    "short": "清华",
+    "en": "Tsinghua University",
+    "motto": "自强不息 厚德载物",
+    "founded": 1911,
+    "colors": { "primary": "#660874", "accent": "#b01c22", "dark": "#1a0a2e" },
+    "tags": ["985", "双一流", "工科强校"],
+    "dept": "学生职业发展指导中心"
+  },
+  "北京大学": {
+    "short": "北大",
+    "en": "Peking University",
+    "motto": "思想自由 兼容并包",
+    "founded": 1898,
+    "colors": { "primary": "#8b0000", "accent": "#c8a050", "dark": "#1a0a0a" },
+    "tags": ["985", "双一流", "最高学府"],
+    "dept": "学生就业指导服务中心"
+  },
+  "上海交通大学": {
+    "short": "上交",
+    "en": "Shanghai Jiao Tong University",
+    "motto": "饮水思源 爱国荣校",
+    "founded": 1896,
+    "colors": { "primary": "#003876", "accent": "#c8102e", "dark": "#0a1a3a" },
+    "tags": ["985", "双一流", "工科强校"],
+    "dept": "学生就业服务和职业发展中心"
+  },
+  "复旦大学": {
+    "short": "复旦",
+    "en": "Fudan University",
+    "motto": "博学而笃志 切问而近思",
+    "founded": 1905,
+    "colors": { "primary": "#003876", "accent": "#c8102e", "dark": "#0a1a3a" },
+    "tags": ["985", "双一流", "文理综合"],
+    "dept": "学生职业发展教育服务中心"
+  },
+  "南京大学": {
+    "short": "南大",
+    "en": "Nanjing University",
+    "motto": "诚朴雄伟 励学敦行",
+    "founded": 1902,
+    "colors": { "primary": "#6b2d7b", "accent": "#d4a84b", "dark": "#1a0a2e" },
+    "tags": ["985", "双一流", "华东五校"],
+    "dept": "学生就业指导中心"
+  },
+  "中国科学技术大学": {
+    "short": "中科大",
+    "en": "University of Science and Technology of China",
+    "motto": "红专并进 理实交融",
+    "founded": 1958,
+    "colors": { "primary": "#a6192e", "accent": "#d4a84b", "dark": "#1a0a0a" },
+    "tags": ["985", "双一流", "中科院直属"],
+    "dept": "就业指导中心"
+  },
+  "华中科技大学": {
+    "short": "华科",
+    "en": "Huazhong University of Science and Technology",
+    "motto": "明德厚学 求是创新",
+    "founded": 1952,
+    "colors": { "primary": "#c8102e", "accent": "#003876", "dark": "#1a0a0a" },
+    "tags": ["985", "双一流", "工科强校"],
+    "dept": "学生就业指导中心"
+  },
+  "西安电子科技大学": {
+    "short": "西电",
+    "en": "Xidian University",
+    "motto": "厚德 求真 砺学 笃行",
+    "founded": 1931,
+    "colors": { "primary": "#003876", "accent": "#c8102e", "dark": "#0a1a3a" },
+    "tags": ["211", "电子信息", "国防特色"],
+    "dept": "学生就业指导服务中心"
+  },
+  "电子科技大学": {
+    "short": "成电",
+    "en": "University of Electronic Science and Technology of China",
+    "motto": "求实求真 大气大为",
+    "founded": 1956,
+    "colors": { "primary": "#003876", "accent": "#d4232e", "dark": "#0a1a3a" },
+    "tags": ["985", "电子信息", "双一流"],
+    "dept": "学生就业指导中心"
+  },
+  "武汉大学": {
+    "short": "武大",
+    "en": "Wuhan University",
+    "motto": "自强 弘毅 求是 拓新",
+    "founded": 1893,
+    "colors": { "primary": "#003876", "accent": "#c8102e", "dark": "#0a1a3a" },
+    "tags": ["985", "双一流", "综合性大学"],
+    "dept": "学生就业指导与服务中心"
+  },
+  "中山大学": {
+    "short": "中大",
+    "en": "Sun Yat-sen University",
+    "motto": "博学 审问 慎思 明辨 笃行",
+    "founded": 1924,
+    "colors": { "primary": "#006633", "accent": "#d4a84b", "dark": "#0a1a0a" },
+    "tags": ["985", "双一流", "华南第一"],
+    "dept": "学生就业指导中心"
+  },
+  "同济大学": {
+    "short": "同济",
+    "en": "Tongji University",
+    "motto": "同舟共济",
+    "founded": 1907,
+    "colors": { "primary": "#003876", "accent": "#d4232e", "dark": "#0a1a3a" },
+    "tags": ["985", "双一流", "土木建筑"],
+    "dept": "学生就业指导中心"
+  },
+  "北京航空航天大学": {
+    "short": "北航",
+    "en": "Beihang University",
+    "motto": "德才兼备 知行合一",
+    "founded": 1952,
+    "colors": { "primary": "#003087", "accent": "#d4a84b", "dark": "#0a1a3a" },
+    "tags": ["985", "双一流", "航空航天"],
+    "dept": "学生就业指导服务中心"
+  }
+}

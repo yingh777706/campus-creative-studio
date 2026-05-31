@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技节海报 - 赛博朋克风格</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #0a0a1a;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .canvas {
+      width: 540px;
+      height: 960px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(170deg, #0a0a1a 0%, #1a1a3e 40%, #0d0d2b 100%);
+    }
+    /* Grid overlay */
+    .grid {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,255,255,0.03) 39px, rgba(0,255,255,0.03) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,255,255,0.03) 39px, rgba(0,255,255,0.03) 40px);
+      z-index: 1;
+    }
+    /* Scanline effect */
+    .scanlines {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.15) 2px,
+        rgba(0,0,0,0.15) 4px
+      );
+      z-index: 10;
+      pointer-events: none;
+    }
+    /* Neon border frame */
+    .frame {
+      position: absolute;
+      top: 30px; left: 30px;
+      width: 480px; height: 900px;
+      border: 1px solid rgba(0,255,255,0.3);
+      box-shadow:
+        inset 0 0 20px rgba(0,255,255,0.05),
+        0 0 20px rgba(0,255,255,0.05);
+      z-index: 2;
+    }
+    /* Corner accents */
+    .corner {
+      position: absolute;
+      width: 20px; height: 20px;
+      z-index: 3;
+    }
+    .corner-tl { top: 25px; left: 25px; border-top: 2px solid #00ffff; border-left: 2px solid #00ffff; }
+    .corner-tr { top: 25px; right: 25px; border-top: 2px solid #00ffff; border-right: 2px solid #00ffff; }
+    .corner-bl { bottom: 25px; left: 25px; border-bottom: 2px solid #00ffff; border-left: 2px solid #00ffff; }
+    .corner-br { bottom: 25px; right: 25px; border-bottom: 2px solid #00ffff; border-right: 2px solid #00ffff; }
+    /* Glow orb */
+    .orb {
+      position: absolute;
+      top: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,255,255,0.15) 0%, transparent 70%);
+      box-shadow: 0 0 60px rgba(0,255,255,0.1), 0 0 120px rgba(255,0,255,0.05);
+      z-index: 2;
+    }
+    /* Hexagon decoration */
+    .hex {
+      position: absolute;
+      top: 220px; left: 50%;
+      transform: translateX(-50%);
+      width: 120px; height: 120px;
+      background: linear-gradient(135deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1));
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      z-index: 3;
+    }
+    .hex-inner {
+      position: absolute;
+      top: 228px; left: 50%;
+      transform: translateX(-50%);
+      width: 104px; height: 104px;
+      background: #0d0d2b;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      z-index: 4;
+    }
+    .hex-icon {
+      position: absolute;
+      top: 255px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 40px;
+      z-index: 5;
+    }
+    /* Title */
+    .title-en {
+      position: absolute;
+      top: 380px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(0,255,255,0.5);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      z-index: 5;
+    }
+    .title-cn {
+      position: absolute;
+      top: 410px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 48px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 12px;
+      text-shadow: none;
+      z-index: 5;
+    }
+    .subtitle {
+      position: absolute;
+      top: 480px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 6px;
+      z-index: 5;
+    }
+    /* Divider line */
+    .divider {
+      position: absolute;
+      top: 520px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #00ffff, transparent);
+      z-index: 5;
+    }
+    /* Info blocks */
+    .info {
+      position: absolute;
+      top: 560px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 5;
+    }
+    .info-item {
+      margin: 16px 0;
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    .info-label {
+      color: #00ffff;
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 4px;
+    }
+    /* Bottom decoration */
+    .bottom-text {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: rgba(0,255,255,0.3);
+      letter-spacing: 4px;
+      z-index: 5;
+    }
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: #00ffff;
+      border-radius: 50%;
+      opacity: 0.3;
+      z-index: 2;
+    }
+    .p1 { top: 15%; left: 20%; }
+    .p2 { top: 30%; right: 15%; opacity: 0.2; }
+    .p3 { top: 60%; left: 10%; }
+    .p4 { top: 75%; right: 25%; opacity: 0.15; }
+    .p5 { top: 45%; left: 80%; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid"></div>
+    <div class="frame"></div>
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="orb"></div>
+    <div class="hex"></div>
+    <div class="hex-inner"></div>
+    <div class="hex-icon">⚡</div>
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+    <div class="title-en">SCIENCE & TECHNOLOGY FESTIVAL</div>
+    <div class="title-cn">科技文化节</div>
+    <div class="subtitle">探 索 未 知 · 创 造 未 来</div>
+    <div class="divider"></div>
+    <div class="info">
+      <div class="info-item">
+        <div class="info-label">DATE</div>
+        2026.06.01 — 06.07
+      </div>
+      <div class="info-item">
+        <div class="info-label">LOCATION</div>
+        大学生活动中心
+      </div>
+      <div class="info-item">
+        <div class="info-label">ORGANIZER</div>
+        校学生会 · 科技协会
+      </div>
+    </div>
+    <div class="bottom-text">CAMPUS TECH FEST 2026</div>
+    <div class="scanlines"></div>
+  </div>
+</body>
+</html>

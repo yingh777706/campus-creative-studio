@@ -1,0 +1,113 @@
+/* === BACKGROUND COMPONENTS === */
+/* Copy relevant sections into your <style> tag */
+
+/* --- Grid pattern (subtle) --- */
+.bg-grid {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 2;
+}
+
+/* --- Diagonal grid --- */
+.bg-diag-grid {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.015) 49%, rgba(255,255,255,0.015) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.015) 49%, rgba(255,255,255,0.015) 51%, transparent 52%);
+  background-size: 60px 60px;
+  z-index: 2;
+}
+
+/* --- Dot pattern --- */
+.bg-dots {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  z-index: 2;
+}
+
+/* --- Pinstripe --- */
+.bg-pinstripe {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    90deg, transparent, transparent 3px,
+    rgba(255,255,255,0.01) 3px, rgba(255,255,255,0.01) 4px
+  );
+  z-index: 2;
+}
+
+/* --- Noise texture (inline SVG) --- */
+.bg-noise {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* --- Scanlines --- */
+.bg-scanlines {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(0,0,0,0.06) 3px, rgba(0,0,0,0.06) 4px
+  );
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* --- Perspective grid floor --- */
+.bg-perspective {
+  position: absolute; bottom: 0; left: -20%; width: 140%; height: 55%;
+  background:
+    linear-gradient(rgba(0,200,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: perspective(300px) rotateX(55deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,1) 40%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,1) 40%);
+  z-index: 3;
+}
+
+/* --- Ambient glow orb (create 2-4 at different positions) --- */
+/* Usage: <div class="orb orb-1"></div> */
+.orb { position: absolute; border-radius: 50%; z-index: 4; }
+.orb-1 {
+  top: -40px; right: 40px; width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(0,150,255,0.08) 0%, transparent 70%);
+}
+.orb-2 {
+  bottom: -20px; left: -50px; width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(0,255,200,0.05) 0%, transparent 70%);
+}
+.orb-3 {
+  top: 30%; left: 40%; width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(100,0,255,0.05) 0%, transparent 70%);
+}
+
+/* --- Ink wash blob (for guochao style) --- */
+.ink-wash {
+  position: absolute; border-radius: 50%; z-index: 3;
+  filter: blur(40px);
+}
+.ink-wash-1 {
+  top: 20%; left: 10%; width: 200px; height: 150px;
+  background: rgba(30,30,30,0.06);
+}
+.ink-wash-2 {
+  bottom: 15%; right: 5%; width: 250px; height: 180px;
+  background: rgba(30,30,30,0.04);
+}
+
+/* --- Mountain silhouette (for guochao) --- */
+.mountain {
+  position: absolute; bottom: 0; left: -50px;
+  width: 640px; height: 300px;
+  background: radial-gradient(ellipse at 30% 100%, rgba(30,30,30,0.08) 0%, transparent 60%);
+  clip-path: polygon(0% 100%, 5% 65%, 12% 70%, 20% 45%, 28% 55%, 35% 30%, 42% 40%, 50% 20%, 58% 35%, 65% 25%, 72% 38%, 80% 48%, 88% 35%, 95% 50%, 100% 60%, 100% 100%);
+  z-index: 3;
+}

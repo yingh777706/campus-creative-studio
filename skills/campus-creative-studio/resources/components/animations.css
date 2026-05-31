@@ -1,0 +1,408 @@
+/* === CSS ANIMATION COMPONENTS === */
+/* Copy relevant @keyframes + utility classes into your <style> tag */
+/* All animations respect prefers-reduced-motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================================================================
+   UNIVERSAL — works with all styles
+   ================================================================ */
+
+/* --- Float: gentle up-down bob --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.anim-float {
+  animation: float 4s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Fade In Up: slide up + fade --- */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  opacity: 0;
+}
+
+/* --- Fade In: simple opacity --- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.anim-fade-in {
+  animation: fade-in 1s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  opacity: 0;
+}
+
+/* --- Gentle Pulse: subtle breathing --- */
+@keyframes gentle-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.anim-gentle-pulse {
+  animation: gentle-pulse 3s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Drift: slow horizontal wander --- */
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+.anim-drift {
+  animation: drift 6s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Spin Slow: 360° rotation --- */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.anim-spin-slow {
+  animation: spin-slow 20s linear infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Shimmer: metallic sheen sweep --- */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.anim-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+
+/* ================================================================
+   CYBER — 科技赛博风
+   ================================================================ */
+
+/* --- Scan Rotate: radar sweep --- */
+@keyframes scan-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.anim-scan-rotate {
+  animation: scan-rotate 8s linear infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Pulse: sonar ping (unified from decorations.css) --- */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.8); opacity: 0; }
+}
+.anim-pulse {
+  animation: pulse 2.5s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Glitch: horizontal jitter + color split --- */
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-3px, 1px); }
+  94% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, 2px); }
+  98% { transform: translate(3px, -2px); }
+}
+.anim-glitch {
+  animation: glitch 4s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Data Stream: vertical scroll background --- */
+@keyframes data-stream {
+  from { background-position: 0 0; }
+  to { background-position: 0 100px; }
+}
+.anim-data-stream {
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 4px,
+    rgba(0,200,255,0.03) 4px, rgba(0,200,255,0.03) 5px
+  );
+  background-size: 100% 100px;
+  animation: data-stream 2s linear infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Circuit Flow: gradient moves along line --- */
+@keyframes circuit-flow {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.anim-circuit-flow {
+  background-size: 200% 100%;
+  animation: circuit-flow 3s linear infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Neon Flicker: rapid opacity jitter --- */
+@keyframes neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.4; }
+}
+.anim-neon-flicker {
+  animation: neon-flicker 3s step-end infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Orbit: circular path --- */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+}
+.anim-orbit {
+  animation: orbit 10s linear infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- HUD Scan: horizontal line sweep --- */
+@keyframes hud-scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.anim-hud-scan {
+  position: absolute; left: 0; width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,200,255,0.3), transparent);
+  animation: hud-scan 5s linear infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Typing: cursor blink --- */
+@keyframes blink-cursor {
+  0%, 100% { border-right-color: rgba(0,200,255,0.6); }
+  50% { border-right-color: transparent; }
+}
+.anim-typing {
+  border-right: 2px solid rgba(0,200,255,0.6);
+  animation: blink-cursor 1s step-end infinite;
+  animation-delay: var(--del, 0s);
+}
+
+
+/* ================================================================
+   GUOCHAO — 国潮中国风
+   ================================================================ */
+
+/* --- Ink Drip: expand downward (mask/clip reveal) --- */
+@keyframes ink-drip {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.anim-ink-drip {
+  animation: ink-drip 2s ease-out forwards;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Seal Stamp: stamp lands with slight overshoot --- */
+@keyframes seal-stamp {
+  0% { transform: scale(1.5) rotate(-5deg); opacity: 0; }
+  60% { transform: scale(0.95) rotate(1deg); opacity: 1; }
+  80% { transform: scale(1.02) rotate(0deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.anim-seal-stamp {
+  animation: seal-stamp 0.8s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  opacity: 0;
+}
+
+/* --- Cloud Drift: slow horizontal float --- */
+@keyframes cloud-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(12px); }
+}
+.anim-cloud-drift {
+  animation: cloud-drift 8s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Brush Reveal: clip-path left-to-right --- */
+@keyframes brush-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.anim-brush-reveal {
+  animation: brush-reveal 1.5s ease-out forwards;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Lantern Sway: gentle pendulum --- */
+@keyframes lantern-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.anim-lantern-sway {
+  transform-origin: top center;
+  animation: lantern-sway 3s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Ink Spread: radial expand from center --- */
+@keyframes ink-spread {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.anim-ink-spread {
+  animation: ink-spread 1.2s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  opacity: 0;
+}
+
+
+/* ================================================================
+   HANDDRAWN — 插画手绘风
+   ================================================================ */
+
+/* --- Petal Fall: descend with sway --- */
+@keyframes petal-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  25% { transform: translateY(40px) rotate(15deg); }
+  50% { transform: translateY(100px) rotate(-10deg); }
+  75% { transform: translateY(170px) rotate(12deg); }
+  90% { opacity: 1; }
+  100% { transform: translateY(240px) rotate(-5deg); opacity: 0; }
+}
+.anim-petal-fall {
+  animation: petal-fall 8s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Butterfly: wander path --- */
+@keyframes butterfly {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(20px, -15px) rotate(5deg); }
+  50% { transform: translate(-10px, -30px) rotate(-3deg); }
+  75% { transform: translate(15px, -10px) rotate(4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+.anim-butterfly {
+  animation: butterfly 10s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Sway: gentle left-right --- */
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.anim-sway {
+  transform-origin: bottom center;
+  animation: sway 2.5s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Pop In: elastic scale entrance --- */
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.anim-pop-in {
+  animation: pop-in 0.6s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  opacity: 0;
+}
+
+/* --- Wiggle: small rotation jitter --- */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+}
+.anim-wiggle {
+  animation: wiggle 2s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Breathe: subtle scale pulse --- */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.anim-breathe {
+  animation: breathe 4s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+
+/* ================================================================
+   MINIMAL — 简约现代
+   ================================================================ */
+
+/* --- Dot Blink: status indicator --- */
+@keyframes dot-blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+.anim-dot-blink {
+  animation: dot-blink 2s ease-in-out infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* --- Line Draw: width grow from 0 --- */
+@keyframes line-draw {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.anim-line-draw {
+  animation: line-draw 1.2s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  width: 0;
+}
+
+/* --- Slide In Left --- */
+@keyframes slide-in-left {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.anim-slide-in-left {
+  animation: slide-in-left 0.6s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  opacity: 0;
+}
+
+/* --- Slide In Right --- */
+@keyframes slide-in-right {
+  from { transform: translateX(30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.anim-slide-in-right {
+  animation: slide-in-right 0.6s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  opacity: 0;
+}
+
+/* --- Underline Grow: expanding underline --- */
+@keyframes underline-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.anim-underline-grow::after {
+  content: '';
+  display: block; width: 100%; height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  animation: underline-grow 0.8s ease-out forwards;
+  animation-delay: var(--del, 0s);
+  transform: scaleX(0);
+}
